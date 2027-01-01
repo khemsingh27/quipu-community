@@ -1,0 +1,21 @@
+{
+  "name": "quipu-community",
+  "version": "0.1.0",
+  "description": "Local database studio for PostgreSQL, MySQL and SQLite with an optional read-only MCP server.",
+  "license": "MIT",
+  "private": true,
+  "engines": {"node": ">=22.18"},
+  "workspaces": ["dev"],
+  "dependencies": {"csv-parse": "^7.0.3", "csv-stringify": "^6"},
+  "scripts": {
+    "dev": "npm run dev -w dev",
+    "build": "npm run build -w dev",
+    "start": "npm run start -w dev",
+    "demo": "node --experimental-transform-types scripts/demo.mjs",
+    "typecheck": "tsc --noEmit -p dev",
+    "typecheck:mcp": "tsc --noEmit -p mcp",
+    "build:mcp": "npm run build --prefix mcp",
+    "test:mcp": "node --experimental-transform-types tests/community-mcp.mjs",
+    "test": "node --experimental-transform-types tests/readonly/gate.mjs && node --experimental-transform-types tests/filters-parity.mjs && node --experimental-transform-types tests/ui/run.mjs && node --experimental-transform-types tests/community.mjs"
+  }
+}

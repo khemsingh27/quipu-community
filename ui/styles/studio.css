@@ -1,0 +1,435 @@
+/* Community studio palette and typography. */
+
+.quipu {
+  --st-sans: var(--font-outfit, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-family: var(--st-sans);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  --st-mono: var(--font-jetbrains-mono, ui-monospace), ui-monospace, "SF Mono", Menlo, monospace;
+  /* fixed colors shared by both themes */
+  --st-green: #3fd869;
+  --st-purple: #c084fc;
+}
+
+.quipu *,
+.quipu *::before,
+.quipu *::after {
+  box-sizing: border-box;
+}
+
+.quipu ::selection {
+  background: rgba(91, 108, 255, 0.35);
+}
+
+.quipu ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.quipu ::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 140, 0.35);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.quipu ::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 140, 0.55);
+  background-clip: padding-box;
+}
+.quipu ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.quipu input,
+.quipu select,
+.quipu textarea,
+.quipu button {
+  font-family: inherit;
+}
+
+.st-mono {
+  font-family: var(--st-mono);
+}
+
+.quipu .cm-editor {
+  border-radius: 10px;
+}
+
+.quipu .cm-editor .cm-panels {
+  border-color: var(--st-border);
+  background: var(--st-bar);
+  color: var(--st-fg);
+}
+
+.quipu .cm-editor .cm-search input,
+.quipu .cm-editor .cm-search button {
+  border: 1px solid var(--st-input-border);
+  border-radius: 6px;
+  background: var(--st-input-bg);
+  color: var(--st-fg);
+}
+
+.quipu .cm-editor .cm-search button {
+  cursor: pointer;
+}
+
+.quipu .cm-editor .cm-foldPlaceholder {
+  border-color: var(--st-border-s);
+  background: var(--st-neutral-bg);
+  color: var(--st-fg-muted);
+}
+
+.quipu .cm-diagnostic-error {
+  border-left-color: var(--st-danger);
+}
+
+.quipu .cm-diagnostic-warning {
+  border-left-color: var(--st-warn);
+}
+
+.quipu .cm-tooltip-lint {
+  border: 1px solid var(--st-border-s);
+  border-radius: 7px;
+  background: var(--st-pal-bg);
+  color: var(--st-fg);
+  box-shadow: var(--st-card-shadow);
+}
+
+.quipu .cm-tooltip-autocomplete .cm-completionIcon {
+  opacity: 0.8;
+}
+
+.quipu .cm-tooltip-autocomplete .cm-completionLabel {
+  color: var(--st-fg);
+}
+
+.quipu .cm-tooltip-autocomplete .cm-completionMatchedText {
+  color: var(--st-accent);
+  text-decoration: none;
+}
+
+@keyframes st-template-preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.st-template-preview {
+  animation: st-template-preview-in 140ms ease-out;
+}
+
+@keyframes st-er-link-glow {
+  0% {
+    stroke-width: 2px;
+    opacity: 0.7;
+  }
+  100% {
+    stroke-width: 3.1px;
+    opacity: 1;
+  }
+}
+
+.st-er-link-active {
+  animation: st-er-link-glow 180ms ease-out;
+}
+
+@keyframes st-er-table-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(91, 108, 255, 0.55), var(--st-card-shadow);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(91, 108, 255, 0), var(--st-card-shadow);
+  }
+}
+
+.st-er-table-flash {
+  animation: st-er-table-flash 900ms ease-out;
+}
+
+.st-tooltip {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+}
+
+/* A tab context menu is open: hover tooltips would sit on top of it. */
+body.st-menu-open .st-tooltip__bubble {
+  display: none;
+}
+.st-tooltip__bubble {
+  position: fixed;
+  z-index: 2147483000;
+  max-width: min(280px, calc(100vw - 16px));
+  width: max-content;
+  pointer-events: none;
+  border: 1px solid var(--st-tooltip-border, rgba(255, 255, 255, 0.14));
+  border-radius: 7px;
+  background: var(--st-tooltip-bg, #202024);
+  color: var(--st-tooltip-fg, #e8e8ec);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36), 0 2px 8px rgba(0, 0, 0, 0.22);
+  padding: 6px 9px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  animation: st-tooltip-in 90ms ease-out forwards;
+}
+
+@keyframes st-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.studio-dark {
+  color-scheme: dark; /* checkboxes, date pickers and scrollbars follow this theme, not the computer's */
+  --st-accent: #5b6cff;
+  --st-bg: #161619;
+  --st-sidebar: #1c1c20;
+  --st-panel: #1a1a1e;
+  --st-bar: #202024;
+  --st-bar-solid: #26262b;
+  --st-fg: #e8e8ec;
+  --st-fg-muted: #9a9aa4;
+  --st-fg-faint: #63636d;
+  --st-border: rgba(255, 255, 255, 0.07);
+  --st-border-s: rgba(255, 255, 255, 0.13);
+  --st-row-hover: rgba(255, 255, 255, 0.04);
+  --st-sel: rgba(91, 108, 255, 0.22);
+  --st-editor-sel: rgba(91, 108, 255, 0.5);
+  --st-editor-sel-blur: rgba(150, 150, 170, 0.32);
+  --st-editor-line: rgba(255, 255, 255, 0.04);
+  --st-syn-keyword: #9aa6ff;
+  --st-syn-type: #7fc4e8;
+  --st-syn-string: #8fe0a8;
+  --st-syn-number: #f5b97a;
+  --st-syn-comment: #7d7d88;
+  --st-syn-operator: #c4c4cc;
+  --st-input-bg: #111114;
+  --st-input-border: rgba(255, 255, 255, 0.12);
+  --st-ro-bg: rgba(255, 255, 255, 0.03);
+  --st-accent-soft: rgba(91, 108, 255, 0.2);
+  --st-ok: #4ade80;
+  --st-ok-bg: rgba(74, 222, 128, 0.14);
+  --st-warn: #fbbf24;
+  --st-warn-bg: rgba(251, 191, 36, 0.14);
+  --st-danger: #f87171;
+  --st-danger-bg: rgba(248, 113, 113, 0.14);
+  --st-neutral-bg: rgba(255, 255, 255, 0.08);
+  --st-pk: #e2b33e;
+  --st-fk: #8aa0ff;
+  --st-fk-bg: rgba(138, 160, 255, 0.16);
+  --st-type: #7fa8d9;
+  --st-er-bg: #131316;
+  --st-er-line: rgba(255, 255, 255, 0.16);
+  --st-card-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --st-pal-bg: #202024;
+  --st-modal-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+  --st-toast-bg: #26262b;
+}
+
+.studio-light {
+  color-scheme: light; /* checkboxes, date pickers and scrollbars follow this theme, not the computer's */
+  --st-accent: #5b6cff;
+  --st-bg: #ececed;
+  --st-sidebar: #e7e7e9;
+  --st-panel: #ffffff;
+  --st-bar: #f6f6f7;
+  --st-bar-solid: #efeff1;
+  --st-fg: #1b1b21;
+  --st-fg-muted: #67676f;
+  --st-fg-faint: #a0a0a9;
+  --st-border: rgba(0, 0, 0, 0.075);
+  --st-border-s: rgba(0, 0, 0, 0.13);
+  --st-row-hover: #f4f4f6;
+  --st-sel: rgba(91, 108, 255, 0.1);
+  --st-editor-sel: rgba(91, 108, 255, 0.3);
+  --st-editor-sel-blur: rgba(0, 0, 0, 0.14);
+  --st-editor-line: rgba(0, 0, 0, 0.035);
+  --st-syn-keyword: #3f4bd6;
+  --st-syn-type: #1d6fa5;
+  --st-syn-string: #15803d;
+  --st-syn-number: #b45309;
+  --st-syn-comment: #8a8a94;
+  --st-syn-operator: #55555e;
+  --st-input-bg: #ffffff;
+  --st-input-border: rgba(0, 0, 0, 0.14);
+  --st-ro-bg: #f2f2f4;
+  --st-accent-soft: rgba(91, 108, 255, 0.1);
+  --st-ok: #15803d;
+  --st-ok-bg: rgba(21, 128, 61, 0.12);
+  --st-warn: #b45309;
+  --st-warn-bg: rgba(180, 83, 9, 0.13);
+  --st-danger: #dc2626;
+  --st-danger-bg: rgba(220, 38, 38, 0.1);
+  --st-neutral-bg: rgba(0, 0, 0, 0.06);
+  --st-pk: #a16207;
+  --st-fk: #4f5bff;
+  --st-fk-bg: rgba(79, 91, 255, 0.16);
+  --st-type: #2563a8;
+  --st-er-bg: #f2f2f4;
+  --st-er-line: rgba(0, 0, 0, 0.2);
+  --st-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --st-pal-bg: #ffffff;
+  --st-modal-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+  --st-toast-bg: #ffffff;
+}
+
+/* Top bar: container-query driven so it reacts to its own width (a narrow
+   split pane, a small window), not the viewport's. */
+.st-topbar {
+  container-type: inline-size;
+  container-name: st-topbar;
+}
+.st-tb-square {
+  width: 30px;
+  padding-inline: 0;
+  justify-content: center;
+}
+@container st-topbar (max-width: 1600px) {
+  .st-tb-label {
+    display: none;
+  }
+  .st-tb-right {
+    gap: 6px;
+  }
+  .st-tb-btn {
+    width: 30px;
+    padding-inline: 0;
+    justify-content: center;
+  }
+}
+@container st-topbar (max-width: 1230px) {
+  .st-tb-conn-label,
+  .st-tb-jump-text {
+    display: none;
+  }
+  .st-tb-conn {
+    width: 30px;
+    padding-inline: 0;
+    justify-content: center;
+  }
+  .st-tb-left {
+    gap: 8px;
+  }
+  .st-tb-jump {
+    min-width: 0;
+    padding-right: 8px;
+  }
+}
+@container st-topbar (max-width: 1100px) {
+  .st-tb-badge {
+    display: none;
+  }
+}
+
+/* Table toolbar (ui/table/TableToolbar.tsx): same idea as the top bar, keyed to the
+   toolbar's own width because the table sits in resizable split panes.
+   Tier 1 turns the CSV / JSON / New row / Query buttons into icon buttons,
+   tier 2 does the same for Filter and lets the search box shrink, tier 3
+   tightens the gaps. overflow-x:auto on the toolbar stays as the last
+   resort below that. */
+.st-tt {
+  container-type: inline-size;
+  container-name: st-tt;
+}
+@container st-tt (max-width: 800px) {
+  .st-tt-label {
+    display: none;
+  }
+  .st-tt-btn {
+    width: 30px;
+    padding-inline: 0;
+    justify-content: center;
+  }
+}
+@container st-tt (max-width: 690px) {
+  .st-tt-flabel {
+    display: none;
+  }
+  .st-tt-filter {
+    min-width: 30px;
+    padding-inline: 7px;
+    justify-content: center;
+  }
+  .st-tt-search {
+    min-width: 0;
+  }
+}
+@container st-tt (max-width: 520px) {
+  .st-tt-row {
+    gap: 6px;
+  }
+  .st-tt-seg button {
+    padding-inline: 8px;
+  }
+  .st-tt-search {
+    min-width: 72px;
+  }
+}
+@container st-tt (max-width: 440px) {
+  .st-tt-row {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+  .st-tt-seg button {
+    padding-inline: 4px;
+  }
+  .st-tt-search {
+    min-width: 36px;
+  }
+  .st-tt-search input {
+    padding-right: 4px;
+  }
+}
+@container st-tt (max-width: 380px) {
+  .st-tt-row {
+    gap: 3px;
+    padding-inline: 4px;
+  }
+  .st-tt-btn,
+  .st-tt-refresh,
+  .st-tt-filter {
+    width: auto;
+    min-width: 28px;
+  }
+  .st-tt-btn,
+  .st-tt-refresh {
+    width: 28px;
+  }
+  .st-tt-filter {
+    padding-inline: 5px;
+  }
+  .st-tt-seg button {
+    padding-inline: 3px;
+  }
+  .st-tt-search input {
+    padding-right: 0;
+  }
+}
+
+/* The table's bottom bar, in a narrow pane: keep the count and the paging. */
+.st-tf {
+  container-type: inline-size;
+  container-name: st-tf;
+}
+@container st-tf (max-width: 620px) {
+  .st-tf-extra {
+    display: none;
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+.next/
+dist/
+.env*
+*.log
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+*.db
+*.sqlite*
+*.pem
+*.key
+*.zip
+.quipu-community/

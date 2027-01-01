@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* Tailwind v4 has no content-globs config — @source is how it's told to
+   scan files that live outside this app directory. ui/*.tsx uses Tailwind
+   utility classes but ships no Tailwind config of its own (see
+   ../../ui/styles/studio.css — it defines only CSS variables), since it expects
+   whichever host mounts it to already be running Tailwind. This harness is
+   that host, for quipu's own development. */
+@source "../../ui";
+@source "../../connections";
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}

@@ -1,0 +1,5 @@
+{
+  "connections": ["Quipu Sample Shop"],
+  "maxRows": 200,
+  "timeoutMs": 15000
+}
